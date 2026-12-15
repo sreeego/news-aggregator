@@ -1,3 +1,4 @@
+from datetime import datetime, timedelta, timezone
 import logging
 
 import httpx
@@ -8,6 +9,7 @@ from ..db import db
 from .normalize import CATEGORIES, normalize
 
 log = logging.getLogger(__name__)
+MIN_INGEST_INTERVAL = timedelta(minutes=100)
 
 
 def _provider_key(provider: str) -> str:
@@ -42,17 +44,31 @@ async def fetch(client: httpx.AsyncClient, provider: str, category: str):
     return res.json().get("articles", [])
 
 
-async def ingest_all():
+async def ingest_all(force: bool = False):
     if not settings.providers:
         log.info("No providers configured; skipping ingestion.")
         return
 
+    now = datetime.now(timezone.utc)
+    if not force:
+        meta = await db.meta.find_one({"_id": "ingest"})
+        last_run = meta.get("lastIngestAt") if meta else None
+        if last_run and now - last_run < MIN_INGEST_INTERVAL:
+            log.info(
+                "Skipping ingestion: last run was at %s.", last_run.isoformat()
+            )
+            return
+
+    ran_any = False
     async with httpx.AsyncClient(timeout=15) as client:
         for provider in settings.providers:
             if not _provider_key(provider):
                 log.warning("Skipping provider '%s': missing API key.", provider)
                 continue
-            for category in CATEGORIES:
+            for category, mapping in CATEGORIES.items():
+                if provider not in mapping:
+                    continue
+                ran_any = True
                 try:
                     raw = await fetch(client, provider, category)
                     ops = [
@@ -69,8 +85,22 @@ async def ingest_all():
                     ]
                     if ops:
                         await db.articles.bulk_write(ops, ordered=False)
-                except Exception as exc:  # one failure must not stop the rest
-                    # log the type only: request URLs can contain the API key
+                except httpx.HTTPStatusError as exc:
+                    # Log status code only: request URLs can contain the API key
+                    log.warning(
+                        "%s/%s failed with HTTP %d",
+                        provider,
+                        category,
+                        exc.response.status_code,
+                    )
+                except Exception as exc:
                     log.warning(
                         "%s/%s failed: %s", provider, category, type(exc).__name__
                     )
+
+    if ran_any:
+        await db.meta.update_one(
+            {"_id": "ingest"},
+            {"$set": {"lastIngestAt": datetime.now(timezone.utc)}},
+            upsert=True,
+        )

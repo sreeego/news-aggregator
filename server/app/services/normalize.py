@@ -4,10 +4,11 @@ import re
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 # app category -> provider category
+# Note: NewsAPI's "general" endpoint returns US news, not world news, so "global" uses GNews only.
 CATEGORIES = {
     "tech": {"gnews": "technology", "newsapi": "technology"},
     "finance": {"gnews": "business", "newsapi": "business"},
-    "global": {"gnews": "world", "newsapi": "general"},
+    "global": {"gnews": "world"},
     "sports": {"gnews": "sports", "newsapi": "sports"},
 }
 IMAGE_KEY = {"gnews": "image", "newsapi": "urlToImage"}

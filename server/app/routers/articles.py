@@ -14,6 +14,7 @@ PUBLIC = (
     "description",
     "imageUrl",
     "source",
+    "provider",
     "url",
     "categories",
     "publishedAt",

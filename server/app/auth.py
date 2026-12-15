@@ -9,6 +9,7 @@ from pymongo.errors import DuplicateKeyError
 
 from .config import settings
 from .db import db
+from .ratelimit import rate_limit
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 hasher = PasswordHash.recommended()
@@ -43,7 +44,11 @@ def current_user(session: str | None = Cookie(None)) -> str:
         raise HTTPException(401, "Please sign in")
 
 
-@router.post("/register", status_code=201)
+@router.post(
+    "/register",
+    status_code=201,
+    dependencies=[Depends(rate_limit("register", limit=5, window_seconds=60))],
+)
 async def register(body: Credentials, res: Response):
     try:
         result = await db.users.insert_one(
@@ -59,7 +64,10 @@ async def register(body: Credentials, res: Response):
     return {"id": str(result.inserted_id), "email": body.email.lower()}
 
 
-@router.post("/login")
+@router.post(
+    "/login",
+    dependencies=[Depends(rate_limit("login", limit=10, window_seconds=60))],
+)
 async def login(body: Credentials, res: Response):
     user = await db.users.find_one({"email": body.email.lower()})
     if not user or not hasher.verify(body.password, user["passwordHash"]):

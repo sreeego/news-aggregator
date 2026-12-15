@@ -14,7 +14,7 @@ export function Navbar() {
 
   return (
     <header className="border-b border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900">
-      <div className="mx-auto flex max-w-2xl items-center justify-between gap-3 px-4 py-3">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <Link
           to="/"
           className="text-base font-bold tracking-tight text-neutral-900 dark:text-neutral-100"

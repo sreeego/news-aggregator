@@ -1,4 +1,5 @@
 import asyncio
+from datetime import datetime, timedelta, timezone
 import ipaddress
 import socket
 from urllib.parse import urljoin, urlsplit
@@ -9,6 +10,7 @@ import trafilatura
 from ..db import db
 
 MAX_BYTES = 2_000_000
+EXTRACT_RETRY_HOURS = 6
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (compatible; NewsAggregatorBot/1.0; +https://localhost)"
@@ -68,6 +70,14 @@ async def readable_text(article: dict) -> tuple[str, bool]:
     """Returns (text, is_full_article)."""
     if article.get("fullText"):
         return article["fullText"], True
+
+    failed_at = article.get("extractFailedAt")
+    if failed_at and datetime.now(timezone.utc) - failed_at < timedelta(
+        hours=EXTRACT_RETRY_HOURS
+    ):
+        parts = [article.get("description"), article.get("snippet")]
+        return "\n\n".join(p for p in parts if p), False
+
     try:
         html = await download(article["url"])
         text = html and await asyncio.to_thread(
@@ -80,8 +90,13 @@ async def readable_text(article: dict) -> tuple[str, bool]:
         text = None
     if text:
         await db.articles.update_one(
-            {"_id": article["_id"]}, {"$set": {"fullText": text}}
+            {"_id": article["_id"]},
+            {"$set": {"fullText": text}, "$unset": {"extractFailedAt": ""}},
         )
         return text, True
+    await db.articles.update_one(
+        {"_id": article["_id"]},
+        {"$set": {"extractFailedAt": datetime.now(timezone.utc)}},
+    )
     parts = [article.get("description"), article.get("snippet")]
     return "\n\n".join(p for p in parts if p), False

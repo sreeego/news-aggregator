@@ -41,7 +41,7 @@ export function Briefing() {
   }
 
   return (
-    <main className="mx-auto max-w-2xl p-4">
+    <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
       <div className="mb-4 flex items-center justify-between gap-2">
         <div>
           <h1 className="text-xl font-bold">Daily Briefing</h1>
@@ -75,7 +75,7 @@ export function Briefing() {
         </p>
       )}
 
-      <ol className="space-y-3">
+      <ol className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {briefing.data?.map((item, idx) => (
           <li
             key={item.id}

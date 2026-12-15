@@ -20,7 +20,7 @@ export function CategoryTabs({
       aria-label="Categories"
       className="sticky top-0 z-10 border-b border-neutral-200 bg-white/95 backdrop-blur dark:border-neutral-800 dark:bg-neutral-900/95"
     >
-      <div className="mx-auto flex max-w-2xl gap-2 overflow-x-auto px-4 py-2.5">
+      <div className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 py-2.5 sm:px-6">
         {TABS.map(([id, label]) => {
           const isActive = active === id;
           return (

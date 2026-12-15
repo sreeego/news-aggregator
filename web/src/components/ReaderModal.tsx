@@ -64,11 +64,19 @@ export function ReaderModal({
       onClick={(e) => {
         if (e.target === ref.current) ref.current?.close();
       }}
-      className="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-2xl border border-neutral-200 bg-white p-6 text-neutral-900 shadow-2xl dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100"
+      className="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-2xl border border-neutral-200 bg-white p-0 text-neutral-900 shadow-2xl dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100"
     >
+      <div className="p-6">
       <div className="mb-3 flex items-center justify-between gap-2">
-        <span className="text-xs text-neutral-500 dark:text-neutral-400">
-          {article.source} · {new Date(article.publishedAt).toLocaleString()}
+        <span className="flex flex-wrap items-center gap-1.5 text-xs text-neutral-500 dark:text-neutral-400">
+          <span>
+            {article.source} · {new Date(article.publishedAt).toLocaleString()}
+          </span>
+          {article.provider === "seed" && (
+            <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-medium text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+              Demo
+            </span>
+          )}
         </span>
         <button
           type="button"
@@ -97,6 +105,17 @@ export function ReaderModal({
           className="rounded-md border border-neutral-300 px-3 py-1 text-sm font-medium hover:bg-neutral-100 disabled:opacity-50 dark:border-neutral-700 dark:hover:bg-neutral-800"
         >
           {addHistory.isSuccess ? "In history ✓" : "Add to History"}
+        </button>
+        <button
+          type="button"
+          onClick={() =>
+            ref.current
+              ?.querySelector("#ask-panel")
+              ?.scrollIntoView({ behavior: "smooth", block: "start" })
+          }
+          className="rounded-md border border-neutral-300 px-3 py-1 text-sm font-medium hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+        >
+          Ask AI ↓
         </button>
         <a
           href={article.url}
@@ -150,6 +169,7 @@ export function ReaderModal({
       )}
 
       <AskPanel articleId={article.id} />
+      </div>
     </dialog>
   );
 }

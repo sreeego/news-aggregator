@@ -133,6 +133,210 @@ DEMO_ARTICLES = [
         "categories": ["sports", "tech"],
         "hours_ago": 22,
     },
+    {
+        "title": "Browser Engines Agree on Shared Local-First Sync Standard",
+        "description": "Major browser vendors published a draft specification making offline document syncing faster and simpler for web apps.",
+        "snippet": "The standard defines conflict-free merge hooks and background quota rules so PWAs behave consistently across devices.",
+        "fullText": (
+            "Major browser vendors published a draft specification making offline document syncing faster and simpler for web apps. "
+            "The standard defines conflict-free merge hooks and background quota rules so PWAs behave consistently across devices. "
+            "Developers testing the preview noted smaller bundle sizes because custom retry queues are no longer needed. "
+            "Public comment on the first working draft remains open through next spring."
+        ),
+        "url": "https://example.com/news/local-first-sync-standard",
+        "imageUrl": "https://picsum.photos/seed/browser/800/450",
+        "source": "Web Standards Journal",
+        "provider": "seed",
+        "categories": ["tech"],
+        "hours_ago": 25,
+    },
+    {
+        "title": "Solar Microgrids Lower Backup Costs for Rural Clinics",
+        "description": "Health ministries reported a forty percent drop in generator fuel spending after pairing rooftop panels with smart inverters.",
+        "snippet": "Vaccine refrigerators maintained steady temperatures through multi-day monsoon outages in pilot districts.",
+        "fullText": (
+            "Health ministries reported a forty percent drop in generator fuel spending after pairing rooftop panels with smart inverters. "
+            "Vaccine refrigerators maintained steady temperatures through multi-day monsoon outages in pilot districts. "
+            "Remote telemetry alerts technicians before battery banks dip below safe reserve thresholds. "
+            "Funding partners plan to expand the program to two hundred additional clinics next fiscal year."
+        ),
+        "url": "https://example.com/news/solar-microgrids-clinics",
+        "imageUrl": "https://picsum.photos/seed/solar/800/450",
+        "source": "Global Development Wire",
+        "provider": "seed",
+        "categories": ["global", "tech"],
+        "hours_ago": 28,
+    },
+    {
+        "title": "Quarterly Retail Earnings Beat Expectations on Store Pickups",
+        "description": "Several mid-size chains posted stronger margins as curbside orders reduced last-mile delivery expenses.",
+        "snippet": "Executives said loyalty app users placed repeat orders twice as often as one-time web shoppers.",
+        "fullText": (
+            "Several mid-size chains posted stronger margins as curbside orders reduced last-mile delivery expenses. "
+            "Executives said loyalty app users placed repeat orders twice as often as one-time web shoppers. "
+            "Inventory turnover improved in home goods and seasonal apparel categories across suburban markets. "
+            "Wall Street analysts raised full-year operating cash flow estimates following the earnings calls."
+        ),
+        "url": "https://example.com/news/retail-earnings-pickups",
+        "imageUrl": "https://picsum.photos/seed/retail/800/450",
+        "source": "Market Ledger",
+        "provider": "seed",
+        "categories": ["finance"],
+        "hours_ago": 31,
+    },
+    {
+        "title": "High-Speed Night Trains Add New Cross-Border Sleeper Routes",
+        "description": "Rail operators unveiled redesigned private cabins aimed at business travelers skipping short-haul evening flights.",
+        "snippet": "Advance ticket bookings for the summer schedule jumped thirty-five percent in the first week.",
+        "fullText": (
+            "Rail operators unveiled redesigned private cabins aimed at business travelers skipping short-haul evening flights. "
+            "Advance ticket bookings for the summer schedule jumped thirty-five percent in the first week. "
+            "Each carriage features sound-dampened compartments, reliable satellite Wi-Fi, and dedicated bicycle racks. "
+            "Transport planners hope the timetable encourages lower-carbon weekend travel between neighboring capitals."
+        ),
+        "url": "https://example.com/news/night-trains-sleeper-routes",
+        "imageUrl": "https://picsum.photos/seed/trains/800/450",
+        "source": "Continental Herald",
+        "provider": "seed",
+        "categories": ["global"],
+        "hours_ago": 34,
+    },
+    {
+        "title": "Women's Cricket Franchise Expands to Eight City Teams",
+        "description": "League organizers confirmed two new expansion clubs ahead of next season's player draft and broadcast auction.",
+        "snippet": "Rising stadium attendance and youth academy sign-ups fueled the decision to widen the competition.",
+        "fullText": (
+            "League organizers confirmed two new expansion clubs ahead of next season's player draft and broadcast auction. "
+            "Rising stadium attendance and youth academy sign-ups fueled the decision to widen the competition. "
+            "Both new franchises will operate dedicated regional training centers for under-19 prospects. "
+            "Captains praised the expanded calendar for giving emerging bowlers more high-pressure match experience."
+        ),
+        "url": "https://example.com/news/womens-cricket-expansion",
+        "imageUrl": "https://picsum.photos/seed/cricket/800/450",
+        "source": "Boundary Line",
+        "provider": "seed",
+        "categories": ["sports"],
+        "hours_ago": 37,
+    },
+    {
+        "title": "Startup Unveils Rust-Based Database Tooling for Small Teams",
+        "description": "A zero-config migration CLI promises faster schema checks inside continuous integration pipelines.",
+        "snippet": "Early adopters said dry-run rollback previews caught breaking column renames before deployment.",
+        "fullText": (
+            "A zero-config migration CLI promises faster schema checks inside continuous integration pipelines. "
+            "Early adopters said dry-run rollback previews caught breaking column renames before deployment. "
+            "The single static binary runs across Linux, macOS, and Windows without requiring a runtime environment. "
+            "Maintainers announced enterprise audit logging features will follow later in the roadmap."
+        ),
+        "url": "https://example.com/news/rust-database-tooling",
+        "imageUrl": "https://picsum.photos/seed/rustdb/800/450",
+        "source": "DevOps Digest",
+        "provider": "seed",
+        "categories": ["tech"],
+        "hours_ago": 40,
+    },
+    {
+        "title": "Commodity Funds Rebalance Toward Copper and Grid Metals",
+        "description": "Portfolio managers cited steady demand from substation upgrades and data center power expansions.",
+        "snippet": "Mining firms emphasized disciplined capital spending after volatile price swings over the previous cycle.",
+        "fullText": (
+            "Portfolio managers cited steady demand from substation upgrades and data center power expansions. "
+            "Mining firms emphasized disciplined capital spending after volatile price swings over the previous cycle. "
+            "Long-term supply contracts with cable manufacturers have helped stabilize regional smelter utilization. "
+            "Market strategists noted that recycling rates are gradually filling a larger share of secondary supply."
+        ),
+        "url": "https://example.com/news/copper-grid-metals-funds",
+        "imageUrl": "https://picsum.photos/seed/copper/800/450",
+        "source": "Capital Review",
+        "provider": "seed",
+        "categories": ["finance"],
+        "hours_ago": 43,
+    },
+    {
+        "title": "Maritime Agencies Agree on Digital Port Clearance Protocol",
+        "description": "Unified electronic manifests aim to shave hours off customs inspections at busy container terminals.",
+        "snippet": "Twenty-two port authorities signed onto the pilot phase linking cargo insurers and shipping brokers.",
+        "fullText": (
+            "Unified electronic manifests aim to shave hours off customs inspections at busy container terminals. "
+            "Twenty-two port authorities signed onto the pilot phase linking cargo insurers and shipping brokers. "
+            "Automated validation flags missing hazard declarations before vessels leave their prior berth. "
+            "Trade groups estimate paperless handoffs could save mid-sized exporters thousands of dollars per shipment."
+        ),
+        "url": "https://example.com/news/digital-port-clearance",
+        "imageUrl": "https://picsum.photos/seed/ports/800/450",
+        "source": "Global Trade Post",
+        "provider": "seed",
+        "categories": ["global", "finance"],
+        "hours_ago": 46,
+    },
+    {
+        "title": "Marathon Training Groups Adopt Real-Time Pacing Wearables",
+        "description": "Recreational runners are swapping rigid spreadsheets for adaptive alerts tuned to wind and elevation.",
+        "snippet": "Local coaches say fewer athletes hit the late-race wall when pacing adjusts gradually on rolling hills.",
+        "fullText": (
+            "Recreational runners are swapping rigid spreadsheets for adaptive alerts tuned to wind and elevation. "
+            "Local coaches say fewer athletes hit the late-race wall when pacing adjusts gradually on rolling hills. "
+            "Battery improvements now let GPS watches sample heart rate continuously through five-hour finishes. "
+            "Club organizers reported record completion rates at this month's autumn city marathon."
+        ),
+        "url": "https://example.com/news/marathon-pacing-wearables",
+        "imageUrl": "https://picsum.photos/seed/marathon/800/450",
+        "source": "Endurance Weekly",
+        "provider": "seed",
+        "categories": ["sports", "tech"],
+        "hours_ago": 49,
+    },
+    {
+        "title": "City Libraries Launch Shared Audio Archive of Local History",
+        "description": "Neighborhood volunteers digitized hundreds of oral-history cassettes spanning six decades of civic life.",
+        "snippet": "Listeners can search transcripts by street name, festival, or decade directly from the public web portal.",
+        "fullText": (
+            "Neighborhood volunteers digitized hundreds of oral-history cassettes spanning six decades of civic life. "
+            "Listeners can search transcripts by street name, festival, or decade directly from the public web portal. "
+            "Elementary schools plan to incorporate selected clips into regional social studies units next term. "
+            "Archivists credited donated audio equipment for accelerating the restoration timetable by nearly a year."
+        ),
+        "url": "https://example.com/news/library-audio-archive",
+        "imageUrl": "https://picsum.photos/seed/library/800/450",
+        "source": "Civic Note",
+        "provider": "seed",
+        "categories": ["global"],
+        "hours_ago": 52,
+    },
+    {
+        "title": "Regional Basketball Finals Go to Game Seven After Buzzer-Beater",
+        "description": "A contested corner three-pointer capped a seventeen-point fourth-quarter comeback before a sold-out crowd.",
+        "snippet": "Defense tightened in the final four minutes, forcing three consecutive shot-clock violations.",
+        "fullText": (
+            "A contested corner three-pointer capped a seventeen-point fourth-quarter comeback before a sold-out crowd. "
+            "Defense tightened in the final four minutes, forcing three consecutive shot-clock violations. "
+            "The winning guard finished with twenty-nine points and eight assists across forty-one minutes of play. "
+            "Both rosters now get two days of recovery before tipping off Friday's decisive series finale."
+        ),
+        "url": "https://example.com/news/basketball-finals-game-seven",
+        "imageUrl": "https://picsum.photos/seed/hoops/800/450",
+        "source": "Court Report",
+        "provider": "seed",
+        "categories": ["sports"],
+        "hours_ago": 55,
+    },
+    {
+        "title": "Small Businesses Shift Short-Term Cash Into Treasury Ladders",
+        "description": "Automated sweeping tools have made staggered short-duration bills accessible beyond large corporate treasuries.",
+        "snippet": "Founders cite predictable liquidity as a buffer against uneven seasonal invoice cycles.",
+        "fullText": (
+            "Automated sweeping tools have made staggered short-duration bills accessible beyond large corporate treasuries. "
+            "Founders cite predictable liquidity as a buffer against uneven seasonal invoice cycles. "
+            "Accounting platforms now sync accrued yields directly into monthly cash-flow statements. "
+            "Financial advisors still remind owners to keep operating payroll funds inside immediately accessible accounts."
+        ),
+        "url": "https://example.com/news/small-business-treasury-ladders",
+        "imageUrl": "https://picsum.photos/seed/treasury/800/450",
+        "source": "Enterprise Finance",
+        "provider": "seed",
+        "categories": ["finance"],
+        "hours_ago": 58,
+    },
 ]
 
 

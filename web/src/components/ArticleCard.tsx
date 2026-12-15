@@ -10,6 +10,7 @@ export function ArticleCard({
   onOpen: (a: Article) => void;
 }) {
   const [showSummary, setShowSummary] = useState(false);
+  const [imgFailed, setImgFailed] = useState(false);
 
   const summary = useMutation({
     mutationFn: () =>
@@ -24,29 +25,37 @@ export function ArticleCard({
   }
 
   return (
-    <article className="rounded-xl border border-neutral-200 bg-white p-4 shadow-xs transition-shadow hover:shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
+    <article className="flex h-full flex-col rounded-xl border border-neutral-200 bg-white p-4 shadow-xs transition-shadow hover:shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
       <button
         type="button"
         className="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
         onClick={() => onOpen(article)}
       >
-        {article.imageUrl && (
+        {article.imageUrl && !imgFailed && (
           <img
             src={article.imageUrl}
             alt=""
             loading="lazy"
+            onError={() => setImgFailed(true)}
             className="mb-3 aspect-video w-full rounded-lg bg-neutral-200 object-cover dark:bg-neutral-800"
           />
         )}
         <h2 className="text-lg leading-snug font-semibold text-neutral-900 dark:text-neutral-100">
           {article.title}
         </h2>
-        <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-          {article.source} · {new Date(article.publishedAt).toLocaleString()}
+        <p className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-neutral-500 dark:text-neutral-400">
+          <span>
+            {article.source} · {new Date(article.publishedAt).toLocaleString()}
+          </span>
+          {article.provider === "seed" && (
+            <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-medium text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+              Demo
+            </span>
+          )}
         </p>
       </button>
 
-      <div aria-live="polite" className="my-3 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+      <div aria-live="polite" className="my-3 flex-1 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
         {!showSummary && article.description && <p>{article.description}</p>}
         {showSummary && summary.isPending && (
           <p className="text-neutral-500 dark:text-neutral-400">Summarizing…</p>
@@ -70,7 +79,7 @@ export function ArticleCard({
         )}
       </div>
 
-      <div className="flex items-center justify-between gap-2">
+      <div className="mt-auto flex items-center justify-between gap-2 pt-1">
         <button
           type="button"
           onClick={toggleSummary}

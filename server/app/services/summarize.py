@@ -16,6 +16,27 @@ def sentences(text: str) -> list[str]:
     return list(dict.fromkeys(s.strip() for s in parts if len(s.split()) >= 6))
 
 
+def stem(word: str) -> str:
+    """Lightweight suffix stemmer so simple word forms match (release/released/releasing)."""
+    w = word.lower().strip("'")
+    if len(w) <= 3:
+        return w
+    if w.endswith("ies") and len(w) > 4:
+        return w[:-3] + "y"
+    for suffix in ("ing", "ed", "es", "s"):
+        if w.endswith(suffix) and len(w) - len(suffix) >= 3:
+            base = w[: -len(suffix)]
+            if suffix == "ing" and len(base) >= 4 and base[-1] == base[-2]:
+                base = base[:-1]
+            # Keep trailing 'e' consistent: "released" -> "releas" and "release" -> "releas"
+            if base.endswith("e") and len(base) > 3:
+                base = base[:-1]
+            return base
+    if w.endswith("e") and len(w) > 3:
+        return w[:-1]
+    return w
+
+
 def words(text: str) -> list[str]:
     return [w for w in re.findall(r"[a-z0-9']+", text.lower()) if w not in STOP]
 

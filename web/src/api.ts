@@ -11,6 +11,7 @@ export interface Article {
   description?: string;
   imageUrl?: string;
   source: string;
+  provider?: string;
   url: string;
   categories: string[];
   publishedAt: string;

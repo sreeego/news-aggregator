@@ -75,7 +75,7 @@ export function Library() {
   const items = activeQuery.data ?? [];
 
   return (
-    <main className="mx-auto max-w-2xl p-4">
+    <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200 pb-3 dark:border-neutral-800">
         <div className="flex gap-2">
           <button
@@ -131,7 +131,7 @@ export function Library() {
         </p>
       )}
 
-      <ul className="space-y-3">
+      <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {items.map((item) => {
           const stamp = tab === "bookmarks" ? item.savedAt : item.readAt;
           return (

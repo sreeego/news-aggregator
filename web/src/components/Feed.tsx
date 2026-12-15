@@ -29,7 +29,7 @@ export function Feed({
 
   if (feed.isPending) {
     return (
-      <main className="mx-auto max-w-2xl p-6 text-center text-sm text-neutral-500">
+      <main className="mx-auto max-w-6xl p-6 text-center text-sm text-neutral-500">
         Loading feed…
       </main>
     );
@@ -38,10 +38,12 @@ export function Feed({
   const items = feed.data?.pages.flatMap((p) => p.items) ?? [];
 
   return (
-    <main className="mx-auto max-w-2xl space-y-4 p-4">
-      {items.map((article) => (
-        <ArticleCard key={article.id} article={article} onOpen={onOpen} />
-      ))}
+    <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {items.map((article) => (
+          <ArticleCard key={article.id} article={article} onOpen={onOpen} />
+        ))}
+      </div>
 
       {!items.length && !isError && (
         <p className="py-12 text-center text-sm text-neutral-500">
